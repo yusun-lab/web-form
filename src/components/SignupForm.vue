@@ -1,21 +1,12 @@
 <template>
   <form>
-    <!-- Email input field -->
     <label>Email: </label>
-    <!-- 
-      v-model is a Vue directive that creates two-way data binding:
-      1. Updates the email value when user types in the input
-      2. Updates the input when the email value changes programmatically
-    -->
+
     <input type="email" required v-model="email" />
 
-    <!-- Password input field -->
     <label>Password: </label>
-    <!-- Password field bound to password variable using v-model -->
     <input type="password" required v-model="password" />
 
-    <!-- Role selection dropdown -->
-    <!-- v-model binds the selected value to the role variable -->
     <label>Role: </label>
     <select v-model="role">
       <option value="developer">Web Developer</option>
@@ -26,30 +17,54 @@
       <input type="checkbox" required v-model="terms" />
       <label>Accept terms and conditions</label>
     </div>
+
+    <div>
+      <input type="checkbox" value="mario" v-model="names" />
+      <label>Mario</label>
+    </div>
+
+    <div>
+      <input type="checkbox" value="luigi" v-model="names" />
+      <label>Luigi</label>
+    </div>
+
+    <div>
+      <input type="checkbox" value="yoshi" v-model="names" />
+      <label>Yoshi</label>
+    </div>
   </form>
 
-  <!-- Display current bound values to demonstrate two-way binding -->
   <p>Current Email: {{ email }}</p>
   <p>Current Password: {{ password }}</p>
   <p>Current role: {{ role }}</p>
+  <!-- Display the current state of form data bindings -->
+  <!-- Shows the boolean state of the terms checkbox -->
   <p>Terms accepted: {{ terms }}</p>
+  <!-- 
+    Displays the array of selected checkbox values
+    When checkboxes are checked, their values are added to the names array
+    When unchecked, their values are removed from the array
+  -->
+  <p>Names selected: {{ names }}</p>
 </template>
 
 <script setup>
-// Import Vue's ref function to create reactive references
 import { ref } from "vue";
 
-// Create reactive variables using ref
-// 1. email is initialized with "mario@gmail.com" as default value
-// 2. password is initialized as an empty string
-// 3. role is initialized with "designer" as default value
-// These values will automatically update when:
-// - User types in the input fields
-// - Values are changed programmatically in the code
 const email = ref("mario@gmail.com");
 const password = ref("");
 const role = ref("designer");
+
+// terms is a reactive boolean that tracks if the terms checkbox is checked
+// - true: checkbox is checked
+// - false: checkbox is unchecked
 const terms = ref(false);
+
+// names is a reactive array that stores values of checked checkboxes
+// - When a checkbox is checked, its value is added to this array
+// - When unchecked, its value is removed from the array
+// - Multiple checkboxes can be selected simultaneously
+const names = ref([]);
 </script>
 
 <style scoped>
