@@ -21,12 +21,18 @@
       <option value="developer">Web Developer</option>
       <option value="designer">Web Designer</option>
     </select>
+
+    <div class="terms">
+      <input type="checkbox" required v-model="terms" />
+      <label>Accept terms and conditions</label>
+    </div>
   </form>
 
   <!-- Display current bound values to demonstrate two-way binding -->
   <p>Current Email: {{ email }}</p>
   <p>Current Password: {{ password }}</p>
   <p>Current role: {{ role }}</p>
+  <p>Terms accepted: {{ terms }}</p>
 </template>
 
 <script setup>
@@ -43,6 +49,7 @@ import { ref } from "vue";
 const email = ref("mario@gmail.com");
 const password = ref("");
 const role = ref("designer");
+const terms = ref(false);
 </script>
 
 <style scoped>
@@ -74,5 +81,13 @@ select {
   border: none;
   border-bottom: 1px solid #ddd;
   color: #555;
+}
+
+input[type="checkbox"] {
+  display: inline-block;
+  width: 16px;
+  margin: 0 10px 0 0;
+  position: relative;
+  top: 2px;
 }
 </style>
