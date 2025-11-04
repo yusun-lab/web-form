@@ -13,11 +13,20 @@
     <label>Password: </label>
     <!-- Password field bound to password variable using v-model -->
     <input type="password" required v-model="password" />
+
+    <!-- Role selection dropdown -->
+    <!-- v-model binds the selected value to the role variable -->
+    <label>Role: </label>
+    <select v-model="role">
+      <option value="developer">Web Developer</option>
+      <option value="designer">Web Designer</option>
+    </select>
   </form>
 
   <!-- Display current bound values to demonstrate two-way binding -->
   <p>Current Email: {{ email }}</p>
   <p>Current Password: {{ password }}</p>
+  <p>Current role: {{ role }}</p>
 </template>
 
 <script setup>
@@ -25,11 +34,15 @@
 import { ref } from "vue";
 
 // Create reactive variables using ref
-// 1. email is initialized with "luigi" as default value
-// 2. These values will update automatically when input changes
-// 3. The input fields will update when these values change programmatically
+// 1. email is initialized with "mario@gmail.com" as default value
+// 2. password is initialized as an empty string
+// 3. role is initialized with "designer" as default value
+// These values will automatically update when:
+// - User types in the input fields
+// - Values are changed programmatically in the code
 const email = ref("mario@gmail.com");
 const password = ref("");
+const role = ref("designer");
 </script>
 
 <style scoped>
@@ -52,7 +65,8 @@ label {
   font-weight: bold;
 }
 
-input {
+input,
+select {
   display: block;
   padding: 10px 6px;
   width: 100%;
