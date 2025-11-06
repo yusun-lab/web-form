@@ -13,39 +13,25 @@
       <option value="designer">Web Designer</option>
     </select>
 
+    <label>Skills: </label>
+    <!-- We could use @keypress, @keydown, @keyup. -->
+    <!-- The usage of alt event modifier: When we press Alt + comma, the skill will be added to the skills array, the comma doesn't actually get displayed inside the skills array, it still fires the event -->
+    <input type="text" v-model="tempSkill" @keyup.alt="addSkill" />
+
+    <div v-for="skill in skills" :key="skill" class="pill">
+      {{ skill }}
+    </div>
+
     <div class="terms">
       <input type="checkbox" required v-model="terms" />
       <label>Accept terms and conditions</label>
-    </div>
-
-    <div>
-      <input type="checkbox" value="mario" v-model="names" />
-      <label>Mario</label>
-    </div>
-
-    <div>
-      <input type="checkbox" value="luigi" v-model="names" />
-      <label>Luigi</label>
-    </div>
-
-    <div>
-      <input type="checkbox" value="yoshi" v-model="names" />
-      <label>Yoshi</label>
     </div>
   </form>
 
   <p>Current Email: {{ email }}</p>
   <p>Current Password: {{ password }}</p>
   <p>Current role: {{ role }}</p>
-  <!-- Display the current state of form data bindings -->
-  <!-- Shows the boolean state of the terms checkbox -->
   <p>Terms accepted: {{ terms }}</p>
-  <!-- 
-    Displays the array of selected checkbox values
-    When checkboxes are checked, their values are added to the names array
-    When unchecked, their values are removed from the array
-  -->
-  <p>Names selected: {{ names }}</p>
 </template>
 
 <script setup>
@@ -54,17 +40,19 @@ import { ref } from "vue";
 const email = ref("mario@gmail.com");
 const password = ref("");
 const role = ref("designer");
-
-// terms is a reactive boolean that tracks if the terms checkbox is checked
-// - true: checkbox is checked
-// - false: checkbox is unchecked
 const terms = ref(false);
+const tempSkill = ref("");
+const skills = ref([]);
 
-// names is a reactive array that stores values of checked checkboxes
-// - When a checkbox is checked, its value is added to this array
-// - When unchecked, its value is removed from the array
-// - Multiple checkboxes can be selected simultaneously
-const names = ref([]);
+const addSkill = (e) => {
+  // console.log(e);
+  if (e.key === "," && tempSkill.value) {
+    if (!skills.value.includes(tempSkill.value)) {
+      skills.value.push(tempSkill.value);
+    }
+    tempSkill.value = "";
+  }
+};
 </script>
 
 <style scoped>
