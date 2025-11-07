@@ -1,5 +1,6 @@
 <template>
-  <form>
+  <!-- event modifier: prevent -->
+  <form @submit.prevent="handleSubmit">
     <label>Email: </label>
 
     <input type="email" required v-model="email" />
@@ -14,8 +15,6 @@
     </select>
 
     <label>Skills (Press alt + , to add): </label>
-    <!-- We could use @keypress, @keydown, @keyup. -->
-    <!-- The usage of alt event modifier: When we press Alt + comma, the skill will be added to the skills array, the comma doesn't actually get displayed inside the skills array, it still fires the event -->
     <input type="text" v-model="tempSkill" @keyup.alt="addSkill" />
 
     <div v-for="skill in skills" :key="skill" class="pill">
@@ -28,6 +27,10 @@
       <input type="checkbox" required v-model="terms" />
       <label>Accept terms and conditions</label>
     </div>
+
+    <div class="submit">
+      <button>Create an Account</button>
+    </div>
   </form>
 
   <p>Current Email: {{ email }}</p>
@@ -37,8 +40,6 @@
 </template>
 
 <script setup>
-// challenge:
-// -when a user clicks on a skill, delete that skill from the skills array
 import { ref } from "vue";
 
 const email = ref("mario@gmail.com");
@@ -59,11 +60,18 @@ const addSkill = (e) => {
 };
 
 const deleteSkill = (skill) => {
-  // Using != instead of !== to perform type coercion
-  // != allows type conversion (e.g., '5' == 5 is true)
-  // !== is strict equality (no type conversion)
-  // In this case, both would work since we're comparing strings
   skills.value = skills.value.filter((item) => item !== skill);
+};
+
+const handleSubmit = () => {
+  console.log(
+    "Form submitted",
+    email.value,
+    password.value,
+    role.value,
+    terms.value,
+    skills.value
+  );
 };
 </script>
 
@@ -118,5 +126,19 @@ input[type="checkbox"] {
   font-weight: bold;
   color: #777;
   cursor: pointer;
+}
+
+button {
+  background: #0b6dff;
+  border: 0;
+  padding: 10px 20px;
+  margin-top: 20px;
+  color: white;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.submit {
+  text-align: center;
 }
 </style>
