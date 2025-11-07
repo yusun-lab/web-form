@@ -7,6 +7,7 @@
 
     <label>Password: </label>
     <input type="password" required v-model="password" />
+    <div v-if="passwordError" class="error">{{ passwordError }}</div>
 
     <label>Role: </label>
     <select v-model="role">
@@ -48,6 +49,7 @@ const role = ref("designer");
 const terms = ref(false);
 const tempSkill = ref("");
 const skills = ref([]);
+const passwordError = ref("");
 
 const addSkill = (e) => {
   // console.log(e);
@@ -64,12 +66,19 @@ const deleteSkill = (skill) => {
 };
 
 const handleSubmit = () => {
+  // validate password
+  passwordError.value =
+    password.value.length > 5
+      ? ""
+      : "Password must be at least 6 characters long";
+
   console.log(
     "Form submitted",
-    email.value,
-    password.value,
-    role.value,
-    terms.value,
+    "Email: " + email.value,
+    "Password: " + password.value,
+    "Role: " + role.value,
+    "Terms accepted: " + terms.value,
+    "Skills: ",
     skills.value
   );
 };
@@ -140,5 +149,12 @@ button {
 
 .submit {
   text-align: center;
+}
+
+.error {
+  color: #ff0062;
+  margin-top: 10px;
+  font-size: 0.8em;
+  font-weight: bold;
 }
 </style>
