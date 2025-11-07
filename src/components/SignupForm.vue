@@ -13,13 +13,15 @@
       <option value="designer">Web Designer</option>
     </select>
 
-    <label>Skills: </label>
+    <label>Skills (Press alt + , to add): </label>
     <!-- We could use @keypress, @keydown, @keyup. -->
     <!-- The usage of alt event modifier: When we press Alt + comma, the skill will be added to the skills array, the comma doesn't actually get displayed inside the skills array, it still fires the event -->
     <input type="text" v-model="tempSkill" @keyup.alt="addSkill" />
 
     <div v-for="skill in skills" :key="skill" class="pill">
-      {{ skill }}
+      <span @click="deleteSkill(skill)">
+        {{ skill }}
+      </span>
     </div>
 
     <div class="terms">
@@ -35,6 +37,8 @@
 </template>
 
 <script setup>
+// challenge:
+// -when a user clicks on a skill, delete that skill from the skills array
 import { ref } from "vue";
 
 const email = ref("mario@gmail.com");
@@ -52,6 +56,14 @@ const addSkill = (e) => {
     }
     tempSkill.value = "";
   }
+};
+
+const deleteSkill = (skill) => {
+  // Using != instead of !== to perform type coercion
+  // != allows type conversion (e.g., '5' == 5 is true)
+  // !== is strict equality (no type conversion)
+  // In this case, both would work since we're comparing strings
+  skills.value = skills.value.filter((item) => item !== skill);
 };
 </script>
 
@@ -92,5 +104,19 @@ input[type="checkbox"] {
   margin: 0 10px 0 0;
   position: relative;
   top: 2px;
+}
+
+.pill {
+  display: inline-block;
+  margin: 20px 10px 0 0;
+  padding: 6px 12px;
+  border: 1px solid #eee;
+  background: #eee;
+  border-radius: 20px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  font-weight: bold;
+  color: #777;
+  cursor: pointer;
 }
 </style>
